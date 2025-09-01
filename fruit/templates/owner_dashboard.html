@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Owner Dashboard</h2>
+<a href="/logout" class="btn btn-danger btn-sm mb-3">Logout</a>
+
+<h4>Available Fruits</h4>
+<table class="table table-striped table-bordered">
+  <tr class="table-success"><th>Name</th><th>Quantity</th><th>Price</th></tr>
+  {% for f in fruits %}
+  <tr>
+    <td>{{ f['name'] }}</td>
+    <td>{{ f['quantity'] }}</td>
+    <td>₹{{ f['price'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3 shadow-sm mb-3">
+      <h5>Add Fruit</h5>
+      <form method="POST" action="/add_fruit">
+        <input name="name" class="form-control mb-2" placeholder="Name">
+        <input name="quantity" type="number" class="form-control mb-2" placeholder="Quantity">
+        <input name="price" type="number" class="form-control mb-2" placeholder="Price">
+        <button class="btn btn-success w-100">Add</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3 shadow-sm mb-3">
+      <h5>Update Quantity</h5>
+      <form method="POST" action="/update_quantity">
+        <input name="name" class="form-control mb-2" placeholder="Fruit name">
+        <input name="quantity" type="number" class="form-control mb-2" placeholder="New Quantity">
+        <button class="btn btn-primary w-100">Update</button>
+      </form>
+    </div>
+
+    <div class="card p-3 shadow-sm mb-3">
+      <h5>Update Price</h5>
+      <form method="POST" action="/update_price">
+        <input name="name" class="form-control mb-2" placeholder="Fruit name">
+        <input name="price" type="number" class="form-control mb-2" placeholder="New Price">
+        <button class="btn btn-primary w-100">Update</button>
+      </form>
+    </div>
+
+    <div class="card p-3 shadow-sm">
+      <h5>Remove Fruit</h5>
+      <form method="POST" action="/remove_fruit">
+        <input name="name" class="form-control mb-2" placeholder="Fruit name">
+        <button class="btn btn-danger w-100">Remove</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

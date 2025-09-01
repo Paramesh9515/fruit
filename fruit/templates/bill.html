@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Your Bill 🧾</h2>
+<table class="table table-bordered table-striped">
+<tr class="table-dark"><th>Name</th><th>Quantity</th><th>Price</th><th>Total</th></tr>
+{% for item in cart %}
+<tr>
+  <td>{{ item['name'] }}</td>
+  <td>{{ item['quantity'] }}</td>
+  <td>₹{{ item['price'] }}</td>
+  <td>₹{{ item['quantity'] * item['price'] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<div class="alert alert-success fs-5">
+  <strong>Total Amount: ₹{{ total }}</strong>
+</div>
+
+<a href="/customer" class="btn btn-primary">Back to Shop</a>
+{% endblock %}
